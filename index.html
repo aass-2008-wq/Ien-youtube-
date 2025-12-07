@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محرك بحث عين</title>
+
+<style>
+    body{
+        margin:0;
+        padding:0;
+        background:#0f172a;
+        font-family:"Tajawal", sans-serif;
+        color:white;
+    }
+
+    .header{
+        display:flex;
+        align-items:center;
+        padding:20px;
+        gap:12px;
+    }
+
+    .header img{
+        width:40px;
+        height:40px;
+        border-radius:6px;
+        object-fit:cover;
+    }
+
+    .header h1{
+        margin:0;
+        font-size:26px;
+        font-weight:700;
+    }
+
+    .container{
+        padding:20px;
+    }
+
+    .school-name{
+        font-size:22px;
+        font-weight:700;
+        margin-bottom:15px;
+        text-align:center;
+        color:#e2e8f0;
+    }
+
+    .section-title{
+        font-size:20px;
+        margin-bottom:10px;
+        opacity:0.9;
+    }
+
+    .grade-buttons{
+        display:flex;
+        gap:10px;
+        flex-wrap:wrap;
+        margin-bottom:20px;
+    }
+
+    .grade-btn{
+        padding:10px 18px;
+        background:#1e293b;
+        border:none;
+        color:white;
+        font-size:16px;
+        border-radius:10px;
+        cursor:pointer;
+        transition:0.2s;
+    }
+
+    .grade-btn.selected{
+        background:#3b82f6;
+    }
+
+    input{
+        width:100%;
+        padding:14px;
+        font-size:16px;
+        border:none;
+        border-radius:10px;
+        margin-bottom:20px;
+        background:#1e293b;
+        color:white;
+    }
+
+    .search-btn{
+        width:100%;
+        padding:14px;
+        font-size:18px;
+        background:#3b82f6;
+        border:none;
+        border-radius:10px;
+        color:white;
+        cursor:pointer;
+        transition:0.2s;
+    }
+
+    .search-btn:hover{
+        opacity:0.9;
+    }
+
+    .how{
+        background:#1e293b;
+        padding:20px;
+        border-radius:12px;
+        margin-top:25px;
+        line-height:1.8;
+        color:#d1d5db;
+    }
+
+    .footer{
+        text-align:center;
+        color:#a1a1a1;
+        font-size:14px;
+        padding:25px 0;
+        margin-top:40px;
+        border-top:1px solid #1f2937;
+    }
+</style>
+
+</head>
+<body>
+
+<!-- أعلى الصفحة -->
+<div class="header">
+    <img src="logo.jpeg" alt="شعار عين">
+    <h1>[ محرك بحث عين ]</h1>
+</div>
+
+<div class="container">
+
+    <!-- الاسم الجديد فوق الصفوف -->
+    <div class="school-name">مدرسة الإمام الشوكاني</div>
+
+    <h2 class="section-title">اختر الصف</h2>
+
+    <div class="grade-buttons">
+        <button class="grade-btn" onclick="selectGrade('الثالث الابتدائي')">الثالث الابتدائي</button>
+        <button class="grade-btn" onclick="selectGrade('الرابع الابتدائي')">الرابع الابتدائي</button>
+        <button class="grade-btn" onclick="selectGrade('الخامس الابتدائي')">الخامس الابتدائي</button>
+        <button class="grade-btn" onclick="selectGrade('السادس الابتدائي')">السادس الابتدائي</button>
+    </div>
+
+    <h2 class="section-title">عنوان الدرس</h2>
+
+    <input type="text" id="lesson" placeholder="مثال: الجملة الاسمية">
+
+    <button class="search-btn" onclick="searchLesson()">بحث 🔍</button>
+
+    <div class="how">
+        <b>كيفية الاستخدام:</b><br>
+        1. اختر الصف الدراسي<br>
+        2. اكتب عنوان الدرس<br>
+        3. اضغط على زر البحث<br>
+        4. سيتم فتح نتائج البحث في يوتيوب<br>
+    </div>
+</div>
+
+<!-- الفوتر -->
+<div class="footer">
+    إعداد وبرمجة الطالب عزام اللذيذ • إشراف الأستاذ مقرن المطيري
+</div>
+
+<script>
+    let selectedGrade = "";
+
+    function selectGrade(grade){
+        selectedGrade = grade;
+
+        document.querySelectorAll(".grade-btn").forEach(btn => {
+            btn.classList.remove("selected");
+        });
+
+        event.target.classList.add("selected");
+    }
+
+    function searchLesson(){
+        let lesson = document.getElementById("lesson").value.trim();
+
+        if(selectedGrade === ""){
+            alert("❗ الرجاء اختيار الصف");
+            return;
+        }
+
+        if(lesson === ""){
+            alert("❗ الرجاء كتابة عنوان الدرس");
+            return;
+        }
+
+        let query = `شرح ${lesson} ${selectedGrade} عين`;
+        let url = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
+
+        window.open(url, "_blank");
+    }
+</script>
+
+</body>
+</html>
